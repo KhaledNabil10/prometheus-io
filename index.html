@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>بروميثيوس وإيو – نص تفاعلي</title>
+<style>
+:root{--bg:#f6f1e7;--fg:#2a2118;--mut:#7a6a58;--acc:#8a4b1f;--card:#fffaf0;--bd:#d8cbb4;--hl:#f3d9a4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1812;--fg:#efe6d6;--mut:#a89883;--acc:#e0a36b;--card:#2a231a;--bd:#4a3f30;--hl:#5a4521;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d1812;--fg:#efe6d6;--mut:#a89883;--acc:#e0a36b;--card:#2a231a;--bd:#4a3f30;--hl:#5a4521;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.6;padding-bottom:190px}
+main{max-width:720px;margin:0 auto;padding:16px}
+h1{font-size:1.2rem;margin:.2rem 0}
+.hint{color:var(--mut);font-size:.9rem;margin:0 0 16px}
+.sp{font-weight:700;color:var(--acc);margin:14px 0 2px;direction:ltr;text-align:left;font-family:"Palatino Linotype",Palatino,"GFS Didot","New Athena Unicode",Georgia,serif}
+.ln{direction:ltr;text-align:left;font-family:"Palatino Linotype",Palatino,"GFS Didot","New Athena Unicode",Georgia,serif;font-size:1.25rem;margin:2px 0}
+.w{cursor:pointer;border-radius:4px;padding:0 2px}
+.w:hover{background:var(--hl)}
+.w.on{background:var(--hl);outline:1px solid var(--acc)}
+#panel{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:2px solid var(--acc);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px))}
+#panel .in{max-width:720px;margin:0 auto}
+#word{font-size:1.5rem;direction:ltr;text-align:center;font-family:"Palatino Linotype",Palatino,Georgia,serif;color:var(--acc);margin-bottom:8px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.btns a{flex:1 1 140px;text-align:center;text-decoration:none;color:var(--fg);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:10px 8px;font-size:.95rem}
+.btns a small{display:block;color:var(--mut);font-size:.75rem}
+.btns a.off{opacity:.4;pointer-events:none}
+footer{color:var(--mut);font-size:.85rem;margin-top:24px}
+footer a{color:var(--acc)}
+</style>
+</head>
+<body>
+<main>
+<h1>بروميثيوس مقيَّدًا – حوار بروميثيوس وإيو</h1>
+<p class="hint">دوس على أي كلمة، وتحت هيظهرلك أزرار تفتح الترجمة والتحليل النحوي (الزمن، الحالة الإعرابية، الجذر).</p>
+<div id="text"></div>
+<footer>
+النص منقول بالعين من الصورة، فممكن يكون فيه غلطة صغيرة في الحروف أو التشكيل. لو كلمة معملتش نتيجة، قارنها بالنص الأصلي على
+<a href="https://atlas.perseus.tufts.edu/library/urn:cts:greekLit:tlg0085.tlg003.perseus-grc2" target="_blank" rel="noopener">Scaife</a>.
+</footer>
+</main>
+<div id="panel"><div class="in">
+<div id="word">اختار كلمة ↑</div>
+<div class="btns" id="btns">
+<a class="off" href="#">Perseus<small>تحليل نحوي + ترجمة</small></a>
+<a class="off" href="#">Logeion<small>قواميس (LSJ)</small></a>
+<a class="off" href="#">Wiktionary<small>تصريفات</small></a>
+</div></div></div>
+<script>
+var D=[
+["Προμηθεύς",["λέξω τορῶς σοι πᾶν ὅπερ χρῄζεις μαθεῖν,","οὐκ ἐμπλέκων αἰνίγματ’, ἀλλ’ ἁπλῷ λόγῳ,","ὥσπερ δίκαιον πρὸς φίλους οἴγειν στόμα.","πυρὸς βροτοῖς δοτῆρ’ ὁρᾷς Προμηθέα."]],
+["Ἰώ",["ὦ κοινὸν ὠφέλημα θνητοῖσιν φανείς,","τλῆμον Προμηθεῦ, τοῦ δίκην πάσχεις τάδε;"]],
+["Προμηθεύς",["ἀρμοῖ πέπαυμαι τοὺς ἐμοὺς θρηνῶν πόνους."]],
+["Ἰώ",["οὔκουν πόροις ἂν τήνδε δωρεὰν ἐμοί;"]],
+["Προμηθεύς",["λέγ’ ἥντιν’ αἰτῇ· πᾶν γὰρ ἂν πύθοιό μου."]],
+["Ἰώ",["σήμηνον ὅστις ἐν φάραγγί σ’ ὥχμασεν."]],
+["Προμηθεύς",["βούλευμα μὲν τὸ Δῖον, Ἡφαίστου δὲ χείρ."]],
+["Ἰώ",["ποινὰς δὲ ποίων ἁμπλακημάτων τίνεις;"]],
+["Προμηθεύς",["τοσοῦτον ἀρκῶ σοι σαφηνίσας μόνον."]],
+["Ἰώ",["καὶ πρός γε τούτοις τέρμα τῆς ἐμῆς πλάνης","δεῖξον, τίς ἔσται τῇ ταλαιπώρῳ χρόνος."]],
+["Προμηθεύς",["τὸ μὴ μαθεῖν σοι κρεῖσσον ἢ μαθεῖν τάδε."]],
+["Ἰώ",["μήτοι με κρύψῃς τοῦθ’ ὅπερ μέλλω παθεῖν."]],
+["Προμηθεύς",["ἀλλ’ οὐ μεγαίρω τοῦδέ σοι δωρήματος."]],
+["Ἰώ",["τί δῆτα μέλλεις μὴ οὐ γεγωνίσκειν τὸ πᾶν;"]],
+["Προμηθεύς",["φθόνος μὲν οὐδείς, σὰς δ’ ὀκνῶ θράξαι φρένας."]],
+["Ἰώ",["μή μου προκήδου μᾶσσον ὡς ἐμοὶ γλυκύ."]],
+["Προμηθεύς",["ἐπεὶ προθυμῇ, χρὴ λέγειν· ἄκουε δή."]],
+["Χορός",["μήπω γε· μοῖραν δ’ ἡδονῆς κἀμοὶ πόρε.","τὴν τῆσδε πρῶτον ἱστορήσωμεν νόσον,","αὐτῆς λεγούσης τὰς πολυφθόρους τύχας·","τὰ λοιπὰ δ’ ἄθλων σοῦ διδαχθήτω πάρα."]],
+["Προμηθεύς",["σὸν ἔργον, Ἰοῖ, ταῖσδ’ ὑπουργῆσαι χάριν,","ἄλλως τε πάντως καὶ κασιγνήταις πατρός.","ὡς τἀποκλαῦσαι κἀποδύρασθαι τύχας","ἐνταῦθ’, ὅπου μέλλοι τις οἴσεσθαι δάκρυ","πρὸς τῶν κλυόντων, ἀξίαν τριβὴν ἔχει."]]
+];
+var box=document.getElementById('text'),cur=null;
+D.forEach(function(b){
+  var s=document.createElement('div');s.className='sp';s.textContent=b[0];box.appendChild(s);
+  b[1].forEach(function(l){
+    var p=document.createElement('div');p.className='ln';
+    l.split(' ').forEach(function(w,i){
+      if(i)p.appendChild(document.createTextNode(' '));
+      var e=document.createElement('span');e.className='w';e.textContent=w;
+      e.onclick=function(){pick(e,w)};p.appendChild(e);
+    });
+    box.appendChild(p);
+  });
+});
+function pick(el,w){
+  if(cur)cur.classList.remove('on');cur=el;el.classList.add('on');
+  var c=w.replace(/[,·;.]/g,'').replace(/\u2019/g,"'");
+  var q=encodeURIComponent(c);
+  document.getElementById('word').textContent=c.replace(/'/g,'\u2019');
+  document.getElementById('btns').innerHTML=
+   '<a target="_blank" rel="noopener" href="https://www.perseus.tufts.edu/hopper/morph?l='+q+'&la=greek">Perseus<small>تحليل نحوي + ترجمة</small></a>'+
+   '<a target="_blank" rel="noopener" href="https://logeion.uchicago.edu/'+q+'">Logeion<small>قواميس (LSJ)</small></a>'+
+   '<a target="_blank" rel="noopener" href="https://en.wiktionary.org/wiki/'+q+'#Ancient_Greek">Wiktionary<small>تصريفات</small></a>';
+}
+</script>
+</body>
+</html>
